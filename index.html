@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LIANG LIVE — Interactive Digital Studio</title>
+  <meta name="description" content="LIANG LIVE — Interactive digital craft, generative nature, and living web experiences." />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Frosted Shallow-Depth-of-Field Environment Plates -->
+  <div id="env-stage" aria-hidden="true">
+    <div class="env-layer env-0" id="env-0"></div>
+    <div class="env-layer env-1" id="env-1"></div>
+    <div class="env-layer env-2" id="env-2"></div>
+    <div class="env-frosted-veil"></div>
+  </div>
+
+  <!-- Razor-Sharp High-DPI Interactive Foreground Canvas -->
+  <canvas id="world"></canvas>
+
+  <!-- Custom Tactile Cursor -->
+  <div id="cursor-dot"></div>
+  <div id="cursor-ring"></div>
+
+  <!-- Minimal English Header -->
+  <header class="topbar">
+    <button class="brand" id="brand-home" aria-label="Return to first chapter">
+      <span class="brand-seed"></span>
+      <span class="brand-title">LIANG LIVE</span>
+      <span class="brand-sub">STUDIO</span>
+    </button>
+
+    <nav class="top-nav">
+      <button class="chapter-jump active" data-target="0">01 Canopy</button>
+      <button class="chapter-jump" data-target="1">02 Archive</button>
+      <button class="chapter-jump" data-target="2">03 Sanctuary</button>
+      <button class="email-pill" id="header-email-btn" title="Click to copy studio email">
+        bu@lianglive.com
+      </button>
+    </nav>
+  </header>
+
+  <!-- Subtle Editorial Chapter Caption (Bottom Left — Never PPT Boxes) -->
+  <div class="scene-plaque" id="scene-plaque">
+    <div class="plaque-kicker" id="plaque-kicker">CHAPTER I · THE LIVING BOUGH</div>
+    <h1 class="plaque-heading" id="plaque-heading">Touch Awakens the Quiet Forest</h1>
+    <p class="plaque-sub" id="plaque-sub">
+      Glide across bare woodland branches to bloom ferns and wildflowers · Roll wheel gently to journey deeper
+    </p>
+  </div>
+
+  <!-- Scene III Floating Frosted Glass Studio Signature -->
+  <div class="sanctuary-card" id="sanctuary-card">
+    <span class="card-eyebrow">INDEPENDENT INTERACTIVE STUDIO</span>
+    <h2 class="card-name">LIANG LIVE</h2>
+    <p class="card-tagline">Generative visuals, tactile interfaces &amp; AI-native digital craft.</p>
+    <div class="card-actions">
+      <button class="btn-primary" id="card-copy-btn">Copy · bu@lianglive.com</button>
+      <a class="btn-glass" href="mailto:bu@lianglive.com">Write to Studio ↗</a>
+    </div>
+  </div>
+
+  <!-- Right Analog Scroll Gauge -->
+  <aside class="scroll-gauge" aria-hidden="true">
+    <span class="gauge-label" id="gauge-num">01</span>
+    <div class="gauge-rail">
+      <div class="gauge-fill" id="gauge-fill"></div>
+    </div>
+    <span class="gauge-label">03</span>
+  </aside>
+
+  <!-- Illustrated English Folio Reader Modal (Scene II Click) -->
+  <div class="folio-modal" id="folio-modal" aria-hidden="true">
+    <div class="folio-backdrop" id="folio-backdrop"></div>
+    <article class="folio-sheet">
+      <div class="folio-header">
+        <span class="folio-num" id="folio-num">ARCHIVE FOLIO · I</span>
+        <button class="folio-close" id="folio-close" aria-label="Close folio">×</button>
+      </div>
+      <canvas class="folio-emblem" id="folio-emblem" width="220" height="120"></canvas>
+      <h2 class="folio-title" id="folio-title"></h2>
+      <p class="folio-epigraph" id="folio-epigraph"></p>
+      <div class="folio-divider"></div>
+      <p class="folio-body" id="folio-body"></p>
+      <footer class="folio-footer">
+        <span>LIANG LIVE · ARCHIVE EDITION</span>
+        <span>CLICK OUTSIDE TO FOLD BACK</span>
+      </footer>
+    </article>
+  </div>
+
+  <!-- Clipboard Toast -->
+  <div class="toast" id="toast">Copied to clipboard · bu@lianglive.com</div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
