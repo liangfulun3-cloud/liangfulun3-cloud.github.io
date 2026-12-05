@@ -1,44 +1,97 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>VoxTap — 选中即读 · Select & Listen</title>
-<meta name="description" content="VoxTap: tiny open-source macOS app. Select text, tap a key, instant streaming read-aloud." />
+<title>VoxTap — Select Text, Tap a Key, Hear It Instantly</title>
+<meta name="description" content="VoxTap is a tiny (< 1 MB), zero-dependency open-source macOS menu-bar reader supporting xAI Grok TTS, OpenAI, Google Gemini, MiniMax, Volcengine Doubao, and offline system voices." />
 <style>
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC",sans-serif;color:#eef1f5;background:radial-gradient(1200px 700px at 20% 0%,#24304a,transparent),radial-gradient(900px 600px at 90% 100%,#2b1f3d,transparent),#0c0e13;display:flex;justify-content:center;padding:64px 20px}
-main{max-width:760px;width:100%}
-.card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border-radius:22px;padding:28px 30px;margin-top:22px}
-h1{font-size:56px;letter-spacing:-1.5px;margin:0}
-.tag{font-size:20px;color:#b9c2d0;margin:10px 0 0}
+body{margin:0;min-height:100vh;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","PingFang SC",sans-serif;color:#eef1f5;background:radial-gradient(1200px 700px at 20% 0%,#1f2d47,transparent),radial-gradient(900px 600px at 90% 100%,#2b1f3d,transparent),#0b0d12;display:flex;justify-content:center;padding:56px 20px 72px}
+main{max-width:780px;width:100%}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px;font-size:13px;color:#8e99ab}
+.topbar a{color:#9db4d6;text-decoration:none}
+.topbar a:hover{text-decoration:underline}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;font-size:12px;font-weight:600;color:#cfe2ff;background:rgba(10,132,255,.16);border:1px solid rgba(10,132,255,.32);margin-bottom:14px}
+h1{font-size:56px;letter-spacing:-1.8px;margin:0;line-height:1.05}
+.tag{font-size:21px;color:#cfd6e2;margin:14px 0 0;line-height:1.5}
+.sub{font-size:15px;color:#8e99ab;margin:8px 0 0;line-height:1.6}
 .btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
-a.btn{display:inline-block;padding:14px 26px;border-radius:14px;text-decoration:none;font-weight:600;color:#fff;background:#0a84ff}
-a.btn.ghost{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18)}
-h2{margin:0 0 12px;font-size:20px}
-ol,ul{margin:0;padding-left:22px;line-height:1.9;color:#cfd6e2}
-code{background:rgba(255,255,255,.1);padding:2px 7px;border-radius:6px;font-size:13px}
-.en{color:#8e99ab;font-size:14px}
-footer{margin-top:34px;text-align:center;color:#7d8798;font-size:13px}
-footer a{color:#9db4d6}
+a.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 24px;border-radius:14px;text-decoration:none;font-weight:600;font-size:15px;color:#fff;background:#0a84ff;transition:transform .15s,background .15s}
+a.btn:hover{background:#2192ff;transform:translateY(-1px)}
+a.btn.ghost{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16)}
+a.btn.ghost:hover{background:rgba(255,255,255,.14)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:24px}
+.stat{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:16px 18px}
+.stat b{display:block;font-size:18px;color:#fff;margin-bottom:4px}
+.stat span{font-size:13px;color:#9aa5b8;line-height:1.5}
+.card{background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.11);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border-radius:20px;padding:24px 28px;margin-top:18px}
+h2{margin:0 0 12px;font-size:19px;letter-spacing:-.2px}
+ol,ul{margin:0;padding-left:20px;line-height:1.85;color:#cfd6e2;font-size:15px}
+li strong{color:#fff}
+code{background:rgba(255,255,255,.1);padding:2px 7px;border-radius:6px;font-size:13px;color:#e5eefc}
+.zh{color:#8e99ab;font-size:13.5px}
+footer{margin-top:38px;text-align:center;color:#7d8798;font-size:13px;line-height:1.8}
+footer a{color:#9db4d6;text-decoration:none}
+footer a:hover{text-decoration:underline}
 </style>
 </head>
 <body>
 <main>
-  <h1>VoxTap</h1>
-  <p class="tag">选中文字，轻点一下按键，立刻流式朗读。<br><span class="en">Select text, tap a key, hear it instantly.</span></p>
-  <div class="btns">
-    <a class="btn" href="https://github.com/lianglive/voxtap/releases/download/v1.0.0/VoxTap-macOS-v1.0.0.zip">下载 macOS 版 · Download</a>
-    <a class="btn ghost" href="https://github.com/lianglive/voxtap">GitHub ↗</a>
+  <div class="topbar">
+    <a href="/">← LIANG LIVE</a>
+    <span>MIT Open Source · v1.0.1</span>
   </div>
-  <div class="card"><h2>三步使用 · 3 steps</h2>
-    <ol><li>选中任意文字 <span class="en">Select any text</span></li><li>轻点一下触发键（默认可在设置中更改） <span class="en">Tap your trigger key</span></li><li>立刻开始朗读，1.00×–2.00× 实时变速 <span class="en">Streaming playback, 1–2× speed</span></li></ol></div>
-  <div class="card"><h2>5 合 1 语音引擎 · Engines</h2>
-    <ul><li>macOS 系统语音（免费离线）</li><li>OpenAI 兼容：OpenAI / 硅基流动 / 本机服务（自动探测音色）</li><li>火山引擎 · 豆包语音 3.0 与 2.0</li><li>海螺语音 MiniMax（国内站 / 国际站）</li><li>Google Gemini 语音</li><li>自定义本地命令 <span class="en">Custom command pipe</span></li></ul></div>
-  <div class="card"><h2>安装提示 · Install</h2>
-    <ul><li>解压后拖进「应用程序」；未公证，首次请 <b>右键 → 打开</b>，或运行 <code>xattr -dr com.apple.quarantine /Applications/VoxTap.app</code></li><li>在「系统设置 → 隐私与安全性 → 辅助功能」授权</li><li>需要 macOS 13+，不到 1 MB，MIT 开源，API Key 只存本机</li></ul>
-    <p class="en">Windows version coming soon · Windows 版即将推出</p></div>
-  <footer>© LIANG LIVE · <a href="/">lianglive.com</a></footer>
+  <div class="badge">macOS 13+ Universal · Native Swift + CoreAudio</div>
+  <h1>VoxTap</h1>
+  <p class="tag">Select any text, tap a modifier key, hear it stream instantly.</p>
+  <p class="sub">选中任意文字，轻点一下触发键，立刻流式朗读。&lt; 1 MB native menu-bar app with zero dependencies.</p>
+
+  <div class="btns">
+    <a class="btn" href="https://github.com/lianglive/voxtap/releases/download/v1.0.1/VoxTap-macOS-v1.0.1.zip">Download macOS v1.0.1 (.zip)</a>
+    <a class="btn ghost" href="https://github.com/lianglive/voxtap">View on GitHub ↗</a>
+  </div>
+
+  <div class="grid">
+    <div class="stat"><b>&lt; 1 MB Native</b><span>Pure Swift + CoreAudio. Zero Electron, Apple Silicon &amp; Intel universal.</span></div>
+    <div class="stat"><b>1.00× – 2.00× Live</b><span>Real-time pitch-preserving speed control in 0.01 steps mid-playback.</span></div>
+    <div class="stat"><b>Local-Only Keys</b><span>API keys stay in <code>config.json</code> (0600). Direct-to-provider streaming.</span></div>
+  </div>
+
+  <div class="card">
+    <h2>How It Works · 三步使用</h2>
+    <ol>
+      <li><strong>Highlight any text</strong> in any macOS app <span class="zh">· 在任意应用选中文字</span></li>
+      <li><strong>Tap your modifier key</strong> (default <code>Control</code>, customizable) <span class="zh">· 轻点触发键</span></li>
+      <li><strong>Listen immediately</strong> with streaming audio &amp; live speed control <span class="zh">· 立刻流式朗读，再点停止</span></li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>6-in-1 Streaming Voice Engines · 支持引擎</h2>
+    <ul>
+      <li><strong>Grok (xAI) TTS</strong> — Official <code>/v1/tts</code> 24kHz PCM streaming (Eve, Ara, Rex, Sal, Leo + custom voice IDs)</li>
+      <li><strong>OpenAI-Compatible</strong> — OpenAI, SiliconFlow, and local servers (<code>Kokoro</code> / <code>Edge-TTS</code>) with auto voice discovery</li>
+      <li><strong>Google Gemini TTS</strong> — Streaming <code>gemini-3.8-flash-lite-tts</code> &amp; 30 official voices</li>
+      <li><strong>Volcengine Doubao Speech</strong> — Full <code>3.0</code> (69 voices) &amp; <code>2.0</code> (473 voices) catalogs</li>
+      <li><strong>MiniMax Speech</strong> — Global &amp; CN endpoints with 327 official voices</li>
+      <li><strong>Offline &amp; Custom Pipe</strong> — Free macOS system voices or any local CLI (<code>stdin</code> → 24kHz PCM/WAV)</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>Install &amp; Permissions · 安装说明</h2>
+    <ul>
+      <li>Unzip and drag <code>VoxTap.app</code> into <code>/Applications</code>.</li>
+      <li>Not Apple-notarized yet: on first launch, <strong>Right-click → Open</strong>, or run <code>xattr -dr com.apple.quarantine /Applications/VoxTap.app</code>.</li>
+      <li>Enable VoxTap in <strong>System Settings → Privacy &amp; Security → Accessibility</strong>.</li>
+    </ul>
+    <p class="zh" style="margin:12px 0 0">Roadmap: xAI Grok WebSocket real-time streaming, bilingual in-app UI, and native Windows version coming soon. · Windows 版与中英文界面即将推出。</p>
+  </div>
+
+  <footer>
+    MIT License © <a href="/">LIANG LIVE</a> · <a href="https://github.com/lianglive/voxtap">GitHub</a> · <a href="https://github.com/lianglive/voxtap/releases/latest">Releases</a>
+  </footer>
 </main>
 </body>
 </html>
